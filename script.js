@@ -76,3 +76,20 @@ languageSelect.addEventListener("change", validateLanguage);
 document.getElementById("nav-login-btn").addEventListener("click", () => loginForm.scrollIntoView({ behavior: "smooth" }));
 document.getElementById("hero-login-btn").addEventListener("click", () => loginForm.scrollIntoView({ behavior: "smooth" }));
 loginAgainBtn.addEventListener("click", resetForm);
+
+// Optional feedback form: append a new testimonial card when all fields are filled
+document.getElementById("feedback-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const fbName = document.getElementById("fb-name").value.trim();
+  const fbRating = Number(document.getElementById("fb-rating").value);
+  const fbComment = document.getElementById("fb-comment").value.trim();
+  if (!fbName || !fbComment) return;
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = '<p class="stars"></p><p class="quote"></p><p class="student-name"></p><p class="muted-text student-role">B.Tech CSE student</p>';
+  card.querySelector(".stars").textContent = "★".repeat(fbRating);
+  card.querySelector(".quote").textContent = '"' + fbComment + '"';
+  card.querySelector(".student-name").textContent = fbName;
+  document.getElementById("feedback-grid").appendChild(card);
+  event.target.reset();
+});
