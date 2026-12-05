@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeBattle — Live Coding Duel</title>
+  <meta
+    name="description"
+    content="CodeBattle is a 3-hour live coding duel for students. Pick your language, enter the arena, and claim your seat."
+  />
+
+  <!-- Google Fonts: Chakra Petch for headings/buttons, IBM Plex Sans for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#arena" class="brand js-scroll-link" aria-label="CodeBattle home">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-name">CodeBattle</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#arena" class="nav-link js-scroll-link">Arena</a></li>
+          <li><a href="#rules" class="nav-link js-scroll-link">Rules</a></li>
+          <li><a href="#prizes" class="nav-link js-scroll-link">Prizes</a></li>
+          <li><a href="#enter" class="nav-link nav-link-cta js-scroll-link">Enter</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Arena Section -->
+    <section id="arena" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Pick your language. Enter the arena.</h1>
+          <p class="hero-subtext">
+            A 3-hour live coding duel for students. Solve problems, beat the clock, climb the board.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#enter" class="btn btn-primary js-scroll-link">Enter the battle</a>
+            <a href="#rules" class="btn btn-secondary js-scroll-link">See the rules</a>
+          </div>
+
+          <!-- Three info chips under the hero -->
+          <ul class="info-chips" aria-label="Event details">
+            <li class="chip">Sat, 20 Dec 2026</li>
+            <li class="chip">10:00 AM IST</li>
+            <li class="chip">3 hours, 5 problems</li>
+          </ul>
+        </div>
+
+        <!-- Subtle duel code-editor window mockup (standout hero visual) -->
+        <div class="editor-mockup" aria-hidden="true">
+          <div class="editor-topbar">
+            <div class="editor-dots">
+              <span class="dot dot-cyan"></span>
+              <span class="dot dot-muted"></span>
+              <span class="dot dot-pink"></span>
+            </div>
+            <span class="editor-filename">duel.arena</span>
+          </div>
+          <pre class="editor-code"><code><span class="code-muted">// Round 01 — Head-to-Head</span>
+<span class="code-cyan">const</span> fighterA = enter(<span class="code-cyan">"Cyan"</span>, <span class="code-cyan">"C++"</span>);
+<span class="code-pink">const</span> fighterB = enter(<span class="code-pink">"Pink"</span>, <span class="code-pink">"Python"</span>);
+
+<span class="code-cyan">while</span> (clock &gt; <span class="code-pink">0</span>) {
+  solve(problem[next]);
+  climbBoard(fighterA, fighterB);
+}<span class="blinking-cursor"></span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Rules</h2>
+        </div>
+
+        <div class="rules-grid">
+          <article class="card rule-card">
+            <span class="card-index card-index-cyan" aria-hidden="true">01</span>
+            <p class="card-text">Solo entries only</p>
+          </article>
+
+          <article class="card rule-card">
+            <span class="card-index card-index-pink" aria-hidden="true">02</span>
+            <p class="card-text">Any one language per entry</p>
+          </article>
+
+          <article class="card rule-card">
+            <span class="card-index card-index-cyan" aria-hidden="true">03</span>
+            <p class="card-text">No AI tools during the round</p>
+          </article>
+
+          <article class="card rule-card">
+            <span class="card-index card-index-pink" aria-hidden="true">04</span>
+            <p class="card-text">Ranked by solved problems, then time</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section id="prizes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Prizes</h2>
+        </div>
+
+        <div class="prizes-grid">
+          <article class="card prize-card prize-first">
+            <span class="prize-rank">1st</span>
+            <p class="prize-reward">₹5,000 + trophy</p>
+          </article>
+
+          <article class="card prize-card prize-second">
+            <span class="prize-rank">2nd</span>
+            <p class="prize-reward">₹3,000 + certificate</p>
+          </article>
+
+          <article class="card prize-card prize-third">
+            <span class="prize-rank">3rd</span>
+            <p class="prize-reward">₹1,500 + certificate</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entry Form Section -->
+    <section id="enter" class="section section-enter">
+      <div class="container entry-container">
+        <div class="section-header">
+          <h2 class="section-title">Claim your seat</h2>
+          <p class="section-subtitle">Takes under a minute. Seats are limited to 100.</p>
+        </div>
+
+        <div class="form-panel">
+          <!-- Contest Entry Form -->
+          <form id="entry-form" novalidate>
+            <!-- 1. Full Name -->
+            <div class="form-field">
+              <label for="full-name" class="field-label">Full name</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="full-name"
+                  name="fullName"
+                  class="text-input"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  maxlength="40"
+                  aria-describedby="name-error"
+                  aria-invalid="false"
+                  required
+                />
+                <span class="valid-check" aria-hidden="true">✓</span>
+              </div>
+              <p class="error-message" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <!-- 2. Programming Language -->
+            <div class="form-field">
+              <label for="language" class="field-label">Programming language</label>
+              <div class="input-wrapper select-wrapper">
+                <select
+                  id="language"
+                  name="language"
+                  class="select-input"
+                  aria-describedby="language-error"
+                  aria-invalid="false"
+                  required
+                >
+                  <option value="">Choose a language</option>
+                  <option value="Python">Python</option>
+                  <option value="Java">Java</option>
+                  <option value="C++">C++</option>
+                  <option value="C">C</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="Go">Go</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">▾</span>
+                <span class="valid-check valid-check-select" aria-hidden="true">✓</span>
+              </div>
+              <p class="error-message" id="language-error" aria-live="polite"></p>
+            </div>
+
+            <!-- 3a. Years of Experience -->
+            <div class="form-field">
+              <label for="experience-years" class="field-label">Years of coding experience</label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="experience-years"
+                  name="experienceYears"
+                  class="text-input"
+                  placeholder="0 to 40"
+                  min="0"
+                  max="40"
+                  step="1"
+                  inputmode="numeric"
+                  aria-describedby="years-error"
+                  aria-invalid="false"
+                  required
+                />
+                <span class="valid-check" aria-hidden="true">✓</span>
+              </div>
+              <p class="error-message" id="years-error" aria-live="polite"></p>
+            </div>
+
+            <!-- 3b. Experience Level Segmented Selector -->
+            <div class="form-field">
+              <span id="level-label" class="field-label">Experience level</span>
+              <div class="level-wrapper">
+                <div
+                  id="level-selector"
+                  class="level-selector"
+                  role="group"
+                  aria-labelledby="level-label"
+                  aria-describedby="level-error"
+                  tabindex="-1"
+                >
+                  <button
+                    type="button"
+                    class="level-pill"
+                    data-level="Beginner"
+                    aria-pressed="false"
+                  >
+                    Beginner
+                  </button>
+                  <button
+                    type="button"
+                    class="level-pill"
+                    data-level="Intermediate"
+                    aria-pressed="false"
+                  >
+                    Intermediate
+                  </button>
+                  <button
+                    type="button"
+                    class="level-pill"
+                    data-level="Advanced"
+                    aria-pressed="false"
+                  >
+                    Advanced
+                  </button>
+                </div>
+                <span class="valid-check valid-check-level" aria-hidden="true">✓</span>
+              </div>
+              <p class="error-message" id="level-error" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-submit">
+              Enter the battle
+            </button>
+          </form>
+
+          <!-- Confirmation Card (shown after successful submission) -->
+          <div id="confirmation-card" class="confirmation-card" hidden aria-live="polite">
+            <span class="confirm-badge">Seat Confirmed</span>
+            <h3 id="confirm-heading" class="confirm-heading">You're in!</h3>
+            <p class="confirm-id">Entry ID: <strong id="confirm-entry-id">CB-2026-0001</strong></p>
+
+            <dl class="confirm-details">
+              <div class="confirm-detail-item">
+                <dt>Language</dt>
+                <dd id="confirm-language"></dd>
+              </div>
+              <div class="confirm-detail-item">
+                <dt>Level</dt>
+                <dd id="confirm-level"></dd>
+              </div>
+              <div class="confirm-detail-item">
+                <dt>Experience</dt>
+                <dd id="confirm-years"></dd>
+              </div>
+            </dl>
+
+            <button type="button" id="reset-form-btn" class="btn btn-secondary">
+              Enter another warrior
+            </button>
+          </div>
+        </div>
+
+        <!-- Warriors Entered List (persisted in localStorage) -->
+        <div class="warriors-panel">
+          <div class="warriors-header">
+            <h3 class="warriors-title">Warriors entered</h3>
+            <span id="seats-counter" class="seats-counter" aria-live="polite">0 / 100 seats taken</span>
+          </div>
+          <ul id="warriors-list" class="warriors-list"></ul>
+          <p id="warriors-empty" class="warriors-empty">
+            No warriors in the arena yet. Be the first to claim a seat.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 CodeBattle. Built for the love of code.</p>
+    </div>
+  </footer>
+</body>
+</html>
