@@ -1,18 +1,18 @@
-# CodeBattle
+# CodeBattle 2027
 
-A dark-themed contest entry website for **CodeBattle**, a 3-hour live coding duel for students. Built using only plain HTML, CSS, and vanilla JavaScript with no frameworks or build tools.
+A dark glassmorphism contest entry website for **CodeBattle 2027**, a free 3-hour live coding battle for students. Built using only plain HTML, CSS, and vanilla JavaScript with no frameworks or build tools.
 
 ## Features
 
-- **Duel-inspired dark UI**: Built around electric cyan (`#3DD9EB`) and hot pink (`#FF4D8D`) accents on a deep navy background (`#0E1020`).
-- **Hero arena preview**: Features a subtle code-editor window mockup with a blinking cursor and event info chips.
-- **Rules & Prizes**: Clear card-based breakdown of competition rules and prize tiers.
-- **Live-validated entry form**:
-  - Full name validation (3–40 characters, letters and spaces only).
-  - Programming language selector (`Python`, `Java`, `C++`, `C`, `JavaScript`, `Go`, `Other`).
-  - Experience years validation (`0` to `40` whole numbers) and segmented level selector (`Beginner`, `Intermediate`, `Advanced`).
-  - Accessible `aria-live` error messages, focus management on submit, and valid state checkmarks.
-- **Confirmation & Seat Tracker**: Displays a generated entry ID (`CB-2026-XXXX`) upon submission and persists entered warriors in `localStorage` with a live `X / 100 seats taken` counter.
+- **Dark glassmorphism UI**: Translucent glass cards, blurred hero glow orbs, alternating section bands, and gradient accents (`#a078ff` → `#0053db`).
+- **Developer terminal hero**: Numbered Python snippet (`arena_2027.py`) with syntax highlighting, blinking cursor, and floating glass chips.
+- **Complete event sections**: Sticky navbar with mobile hamburger menu, Prizes (`₹50,000` pool), About, Event Stats, Rules, Registration Form, native `<details>` FAQs, and 3-column Footer.
+- **Accessible live validation**:
+  - Full Name (`3–40` characters, letters and spaces only).
+  - Programming Language (`Python`, `Java`, `C++`, `C`, `JavaScript`, `Go`, `Other`).
+  - Experience years (`0–40` whole numbers) and pill-based level selector (`Beginner`, `Intermediate`, `Advanced`).
+  - `aria-live` error messages, first-invalid-field focus on submit, and green valid borders.
+- **Confirmation & seat tracker**: Generates an entry ID (`CB-2027-XXXX`), updates the `X / 100 seats taken` progress bar, and persists entered warriors in `localStorage`.
 
 ## Project Structure
 
@@ -28,10 +28,16 @@ codebattle/
 ## How to Run
 
 1. Clone or download this repository.
-2. Open `index.html` directly in any modern web browser, **or** serve the folder with a local static server (for example, `npx serve .` or VS Code Live Server).
+2. Open `index.html` in a modern browser, or start a local server:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
 
 ## Screenshot
 
-![CodeBattle Screenshot Placeholder](./screenshot.png)
+![CodeBattle 2027 Screenshot Placeholder](./screenshot.png)
 
-> Replace `./screenshot.png` with a screenshot of your running application.
+> Replace `./screenshot.png` with a screenshot of the running page.
