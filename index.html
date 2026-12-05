@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeBattle 2027 — Free Student Coding Duel</title>
-  <meta
-    name="description"
-    content="CodeBattle 2027 is a free live coding battle for students. Pick your language, enter the arena, and compete for a ₹50,000 prize pool."
-  />
+  <title>CodeBattle 2027 — Cyber Coding Arena</title>
 
-  <!-- Google Fonts: Sora (headings), Geist (body), JetBrains Mono (code & tags) -->
+  <!-- Google Fonts: Orbitron for headings/buttons, JetBrains Mono for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -21,572 +17,176 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- 1. Sticky Glass Navbar -->
+  <!-- Navbar -->
   <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#home" class="brand js-scroll-link" aria-label="CodeBattle 2027 Home">
-        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
-        <span class="brand-text">CODEBATTLE 2027</span>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <ul id="nav-menu" class="nav-links">
-          <li><a href="#home" class="nav-link is-active js-scroll-link">Home</a></li>
-          <li><a href="#about" class="nav-link js-scroll-link">About</a></li>
-          <li><a href="#prizes" class="nav-link js-scroll-link">Prizes</a></li>
-          <li><a href="#rules" class="nav-link js-scroll-link">Rules</a></li>
-          <li><a href="#register" class="nav-link js-scroll-link">Register</a></li>
-          <li><a href="#faqs" class="nav-link js-scroll-link">FAQs</a></li>
+    <div class="container nav-row">
+      <a href="#home" class="brand">&lt;/&gt; CODEBATTLE 2027</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#prizes">Prizes</a></li>
+          <li><a href="#login">Login</a></li>
+          <li><a href="#faqs">FAQs</a></li>
         </ul>
       </nav>
-
-      <div class="nav-actions">
-        <a href="#register" class="btn btn-primary btn-nav js-scroll-link">Register Free</a>
-        <button
-          type="button"
-          id="hamburger-btn"
-          class="hamburger-btn"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-menu"
-        >
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-        </button>
-      </div>
+      <button type="button" id="nav-login-btn" class="btn btn-primary">Login</button>
     </div>
   </header>
 
   <main>
-    <!-- 2. Hero Section -->
-    <section id="home" class="hero-section">
-      <!-- Ambient blurred glow orbs behind the hero -->
-      <div class="hero-orb hero-orb-purple" aria-hidden="true"></div>
-      <div class="hero-orb hero-orb-blue" aria-hidden="true"></div>
-
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-pill">
-            <span class="pill-dot" aria-hidden="true">●</span>
-            <span>CODEBATTLE 2027 • Pick your language. Enter the arena.</span>
-          </div>
-
-          <h1 class="hero-title">Ready to Enter the Arena?</h1>
-
-          <p class="hero-desc">
-            A live coding battle where logic meets competition. Choose your language, solve real
-            challenges and see how you rank against fellow students.
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container two-col">
+        <div>
+          <p class="status-tag">&gt; status: entries open</p>
+          <h1>Ready to Enter the Arena?</h1>
+          <p class="muted-text">
+            A free live coding battle for students. Pick your language, solve challenges, and climb the board.
           </p>
-
-          <p class="hero-note">Free to join. One form. Zero confusion.</p>
-
-          <div class="hero-buttons">
-            <a href="#register" class="btn btn-primary js-scroll-link">Register Free →</a>
-            <a href="#about" class="btn btn-secondary js-scroll-link">Explore Event</a>
+          <div class="btn-row">
+            <button type="button" id="hero-login-btn" class="btn btn-primary">Login →</button>
+            <a href="#about" class="btn btn-secondary">Explore Event</a>
           </div>
-
-          <p class="trust-row">
-            <span>⚡ Free Entry</span>
-            <span class="trust-sep" aria-hidden="true">|</span>
-            <span>🧩 Real Challenges</span>
-            <span class="trust-sep" aria-hidden="true">|</span>
-            <span>🏅 Prizes &amp; Certificates</span>
-          </p>
         </div>
 
-        <!-- Right side: Terminal code-editor card with floating chips -->
-        <div class="terminal-stage" aria-hidden="true">
-          <div class="terminal-glow"></div>
-
-          <div class="floating-chip chip-top-left">{ logic: true }</div>
-          <div class="floating-chip chip-bottom-right">&lt;CodeBattle /&gt;</div>
-
-          <div class="terminal-card glass-card">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="t-dot t-dot-red"></span>
-                <span class="t-dot t-dot-amber"></span>
-                <span class="t-dot t-dot-green"></span>
-              </div>
-              <span class="terminal-file">arena_2027.py</span>
-              <span class="terminal-tag">READY</span>
-            </div>
-
-            <div class="terminal-body">
-              <div class="code-line"><span class="ln">1</span><code><span class="syn-purple">class</span> <span class="syn-blue">CodeBattle2027</span>:</code></div>
-              <div class="code-line"><span class="ln">2</span><code>    <span class="syn-purple">def</span> <span class="syn-blue">__init__</span>(self):</code></div>
-              <div class="code-line"><span class="ln">3</span><code>        self.motto = <span class="syn-orange">"Think. Code. Compete."</span></code></div>
-              <div class="code-line"><span class="ln">4</span><code>        self.prize_pool = <span class="syn-orange">50000</span></code></div>
-              <div class="code-line"><span class="ln">5</span><code>        self.entry_fee = <span class="syn-orange">0</span></code></div>
-              <div class="code-line"><span class="ln">6</span><code><span class="syn-purple">def</span> <span class="syn-blue">conquer</span>(self, student):</code></div>
-              <div class="code-line"><span class="ln">7</span><code>    <span class="syn-purple">return</span> student.solve_challenges()</code></div>
-            </div>
-
-            <div class="terminal-footer">
-              <span>&gt; Status: Registration Open</span>
-              <span class="blinking-cursor"></span>
-            </div>
+        <!-- Terminal Card -->
+        <div class="terminal-card" aria-label="CodeBattle preview terminal">
+          <div class="terminal-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">arena_2027.py</span>
           </div>
+          <pre class="terminal-code"><code><span class="c-cyan">class</span> <span class="c-green">CodeBattle2027</span>:
+    motto = <span class="c-green">"Think. Code. Compete."</span>
+    prize_pool = <span class="c-cyan">50000</span>
+    entry_fee = <span class="c-cyan">0</span></code></pre>
+          <p class="terminal-status">&gt; status: ready <span class="cursor" aria-hidden="true"></span></p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Prizes Band Section -->
-    <section id="prizes" class="section section-band">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Code Your Way to Recognition!</h2>
-          <p class="section-subtitle">Great skills deserve great recognition.</p>
-        </div>
-
-        <div class="prize-banner">
-          <span>TOTAL PRIZE POOL: ₹50,000</span>
-        </div>
-
-        <div class="prizes-grid">
-          <article class="glass-card prize-card">
-            <span class="prize-icon" aria-hidden="true">🥇</span>
-            <h3 class="prize-name">First Prize</h3>
-            <p class="prize-amount">₹25,000</p>
-            <p class="prize-meta">Champion Trophy &amp; Certificate</p>
-          </article>
-
-          <article class="glass-card prize-card">
-            <span class="prize-icon" aria-hidden="true">🥈</span>
-            <h3 class="prize-name">Second Prize</h3>
-            <p class="prize-amount">₹15,000</p>
-            <p class="prize-meta">Runner-Up Medal &amp; Certificate</p>
-          </article>
-
-          <article class="glass-card prize-card">
-            <span class="prize-icon" aria-hidden="true">🥉</span>
-            <h3 class="prize-name">Third Prize</h3>
-            <p class="prize-amount">₹10,000</p>
-            <p class="prize-meta">Second Runner-Up &amp; Certificate</p>
-          </article>
-
-          <article class="glass-card prize-card">
-            <span class="prize-icon" aria-hidden="true">🏆</span>
-            <h3 class="prize-name">Special Recognition</h3>
-            <p class="prize-amount prize-amount-sm">Merit &amp; Participation</p>
-            <p class="prize-meta">Merit &amp; Participation Certificates</p>
-          </article>
-        </div>
-
-        <p class="prizes-closing">It's not just about winning. It's about challenging yourself.</p>
-      </div>
-    </section>
-
-    <!-- 4. About Section -->
+    <!-- About Section -->
     <section id="about" class="section">
-      <div class="container about-grid">
-        <div class="about-copy">
-          <h2 class="section-title">More Than Just a Coding Competition.</h2>
-          <p class="about-text">
-            CodeBattle 2027 brings together student programmers to put their logic, speed, and
-            problem-solving fundamentals to the test under real contest conditions. Whether you
-            are writing your first competition loop or optimizing edge cases, every solved problem
-            sharpens your craft.
-          </p>
-          <p class="about-tagline">Your Code. Your Skills. Your Battle.</p>
-        </div>
-
-        <div class="about-highlights">
-          <h3 class="highlights-title">What Makes CodeBattle Special?</h3>
-          <div class="highlights-grid">
-            <article class="glass-card highlight-card">
-              <span class="highlight-icon" aria-hidden="true">🧠</span>
-              <h4 class="highlight-heading">Challenge Yourself</h4>
-              <p class="highlight-desc">Tackle fresh algorithmic problems against a live countdown.</p>
-            </article>
-
-            <article class="glass-card highlight-card">
-              <span class="highlight-icon" aria-hidden="true">💡</span>
-              <h4 class="highlight-heading">Showcase Your Skills</h4>
-              <p class="highlight-desc">Use the programming language you trust most under pressure.</p>
-            </article>
-
-            <article class="glass-card highlight-card">
-              <span class="highlight-icon" aria-hidden="true">⚔️</span>
-              <h4 class="highlight-heading">Compete &amp; Learn</h4>
-              <p class="highlight-desc">Compare strategies and climb the campus leaderboard fairly.</p>
-            </article>
-
-            <article class="glass-card highlight-card">
-              <span class="highlight-icon" aria-hidden="true">🎖️</span>
-              <h4 class="highlight-heading">Get Recognized</h4>
-              <p class="highlight-desc">Earn cash prizes, merit honors, and official certificates.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Event Stats Band -->
-    <section class="section section-band" aria-label="Event statistics">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">The Battle at a Glance</h2>
-        </div>
-
-        <div class="stats-grid">
-          <article class="glass-card stat-card">
-            <p class="stat-value">3 hrs</p>
-            <p class="stat-label">Contest Duration</p>
+        <h2>&gt; About</h2>
+        <div class="grid-4">
+          <article class="card">
+            <h3>Challenge Yourself</h3>
+            <p class="muted-text">Solve timed coding puzzles and sharpen your logic.</p>
           </article>
-
-          <article class="glass-card stat-card">
-            <p class="stat-value">5</p>
-            <p class="stat-label">Problems</p>
+          <article class="card">
+            <h3>Showcase Your Skills</h3>
+            <p class="muted-text">Write clean code in the language you know best.</p>
           </article>
-
-          <article class="glass-card stat-card">
-            <p class="stat-value">100</p>
-            <p class="stat-label">Seats</p>
+          <article class="card">
+            <h3>Compete &amp; Learn</h3>
+            <p class="muted-text">Test your speed against fellow students in a fair round.</p>
           </article>
-
-          <article class="glass-card stat-card">
-            <p class="stat-value">Free</p>
-            <p class="stat-label">Entry Fee</p>
+          <article class="card">
+            <h3>Get Recognized</h3>
+            <p class="muted-text">Win cash rewards and merit certificates for top ranks.</p>
           </article>
         </div>
-
-        <p class="stats-date">Saturday, 20 December 2026 • 10:00 AM IST • College Lab Block</p>
       </div>
     </section>
 
-    <!-- 6. Rules Section -->
-    <section id="rules" class="section">
+    <!-- Prizes Section -->
+    <section id="prizes" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Arena Rules</h2>
-          <p class="section-subtitle">Simple guidelines to keep every round fair.</p>
-        </div>
-
-        <div class="rules-grid">
-          <article class="glass-card rule-card">
-            <span class="rule-num" aria-hidden="true">01</span>
-            <p class="rule-text">Solo entries only</p>
+        <h2>&gt; Prizes</h2>
+        <p class="pool-line">Total Prize Pool: ₹50,000</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>First</h3>
+            <p class="prize-value">₹25,000</p>
           </article>
-
-          <article class="glass-card rule-card">
-            <span class="rule-num" aria-hidden="true">02</span>
-            <p class="rule-text">One language per entry</p>
+          <article class="card">
+            <h3>Second</h3>
+            <p class="prize-value">₹15,000</p>
           </article>
-
-          <article class="glass-card rule-card">
-            <span class="rule-num" aria-hidden="true">03</span>
-            <p class="rule-text">No AI tools during the round</p>
-          </article>
-
-          <article class="glass-card rule-card">
-            <span class="rule-num" aria-hidden="true">04</span>
-            <p class="rule-text">Ranked by problems solved, then time taken</p>
+          <article class="card">
+            <h3>Third</h3>
+            <p class="prize-value">₹10,000</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. Registration Section -->
-    <section id="register" class="section">
-      <div class="container register-wrap">
-        <div class="section-head section-head-center">
-          <h2 class="section-title">Your Coding Journey Starts Here!</h2>
-          <p class="section-subtitle">
-            Fill in three quick details and claim your seat. It's free.
-          </p>
-        </div>
+    <!-- Login Form Section -->
+    <section id="login" class="section">
+      <div class="container form-container">
+        <h2>&gt; Login to the Arena</h2>
+        <p class="muted-text">Enter your details to join the battle. It's free.</p>
 
-        <div class="glass-card form-card">
-          <!-- Live Seat Counter & Progress Bar -->
-          <div class="seat-tracker">
-            <div class="seat-tracker-row">
-              <span class="seat-tracker-label">Arena Capacity</span>
-              <span id="seats-counter" class="seats-counter" aria-live="polite">
-                0 / 100 seats taken
-              </span>
-            </div>
-            <div class="progress-track" aria-hidden="true">
-              <div id="seats-progress" class="progress-fill"></div>
-            </div>
+        <form id="login-form" class="card" novalidate>
+          <div class="field">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" maxlength="40" placeholder="Enter your full name" />
+            <p id="name-error" class="error-text" aria-live="polite"></p>
           </div>
 
-          <!-- Registration Form -->
-          <form id="entry-form" novalidate>
-            <!-- a) Full Name -->
-            <div class="form-field">
-              <label for="full-name" class="field-label">Full Name</label>
-              <input
-                type="text"
-                id="full-name"
-                name="fullName"
-                class="field-control"
-                placeholder="Enter your full name"
-                autocomplete="name"
-                maxlength="40"
-                aria-describedby="name-error"
-                aria-invalid="false"
-                required
-              />
-              <p class="error-message" id="name-error" aria-live="polite"></p>
-            </div>
-
-            <!-- b) Programming Language -->
-            <div class="form-field">
-              <label for="language" class="field-label">Programming Language</label>
-              <div class="select-wrap">
-                <select
-                  id="language"
-                  name="language"
-                  class="field-control select-control"
-                  aria-describedby="language-error"
-                  aria-invalid="false"
-                  required
-                >
-                  <option value="">Choose a language</option>
-                  <option value="Python">Python</option>
-                  <option value="Java">Java</option>
-                  <option value="C++">C++</option>
-                  <option value="C">C</option>
-                  <option value="JavaScript">JavaScript</option>
-                  <option value="Go">Go</option>
-                  <option value="Other">Other</option>
-                </select>
-                <span class="select-arrow" aria-hidden="true">▾</span>
-              </div>
-              <p class="error-message" id="language-error" aria-live="polite"></p>
-            </div>
-
-            <!-- c) Experience: Years + Level Pills -->
-            <div class="form-field">
-              <label for="experience-years" class="field-label">Years of coding experience</label>
-              <input
-                type="number"
-                id="experience-years"
-                name="experienceYears"
-                class="field-control"
-                placeholder="0 to 40"
-                min="0"
-                max="40"
-                step="1"
-                inputmode="numeric"
-                aria-describedby="years-error"
-                aria-invalid="false"
-                required
-              />
-              <p class="error-message" id="years-error" aria-live="polite"></p>
-            </div>
-
-            <div class="form-field">
-              <span id="level-label" class="field-label">Experience Level</span>
-              <div
-                id="level-selector"
-                class="level-pills"
-                role="group"
-                aria-labelledby="level-label"
-                aria-describedby="level-error"
-                tabindex="-1"
-              >
-                <button type="button" class="level-pill" data-level="Beginner" aria-pressed="false">
-                  Beginner
-                </button>
-                <button
-                  type="button"
-                  class="level-pill"
-                  data-level="Intermediate"
-                  aria-pressed="false"
-                >
-                  Intermediate
-                </button>
-                <button type="button" class="level-pill" data-level="Advanced" aria-pressed="false">
-                  Advanced
-                </button>
-              </div>
-              <p class="error-message" id="level-error" aria-live="polite"></p>
-            </div>
-
-            <button type="submit" id="submit-btn" class="btn btn-primary btn-submit">
-              Enter the Battle
-            </button>
-
-            <p id="form-status" class="form-status" aria-live="polite"></p>
-          </form>
-
-          <!-- Confirmation Card (replaces form on successful submit) -->
-          <div id="confirmation-card" class="confirmation-card" hidden aria-live="polite">
-            <span class="confirm-pill">Entry Confirmed</span>
-            <h3 id="confirm-heading" class="confirm-heading">You're in!</h3>
-            <p class="confirm-id">
-              Entry ID: <strong id="confirm-entry-id">CB-2027-0001</strong>
-            </p>
-
-            <dl class="confirm-summary">
-              <div class="confirm-item">
-                <dt>Language</dt>
-                <dd id="confirm-language"></dd>
-              </div>
-              <div class="confirm-item">
-                <dt>Level</dt>
-                <dd id="confirm-level"></dd>
-              </div>
-              <div class="confirm-item">
-                <dt>Experience</dt>
-                <dd id="confirm-years"></dd>
-              </div>
-            </dl>
-
-            <button type="button" id="reset-form-btn" class="btn btn-secondary">
-              Enter another warrior
-            </button>
+          <div class="field">
+            <label for="language">Programming Language</label>
+            <select id="language">
+              <option value="">Choose a language</option>
+              <option value="Python">Python</option>
+              <option value="Java">Java</option>
+              <option value="C++">C++</option>
+              <option value="C">C</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Go">Go</option>
+              <option value="Other">Other</option>
+            </select>
+            <p id="language-error" class="error-text" aria-live="polite"></p>
           </div>
-        </div>
 
-        <!-- Warriors Entered List (read from localStorage) -->
-        <div class="glass-card warriors-card">
-          <div class="warriors-head">
-            <h3 class="warriors-title">Warriors entered</h3>
-            <span class="warriors-sub">Saved locally in your browser</span>
+          <div class="field">
+            <label for="experience">Years of Experience</label>
+            <input type="number" id="experience" min="0" max="40" step="1" placeholder="0 to 40" />
+            <p id="experience-error" class="error-text" aria-live="polite"></p>
           </div>
-          <ul id="warriors-list" class="warriors-list"></ul>
-          <p id="warriors-empty" class="warriors-empty">
-            No warriors entered yet. Be the first to enter the arena.
-          </p>
+
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <!-- Confirmation Message Card -->
+        <div id="success-card" class="card" hidden>
+          <p id="success-message"></p>
+          <button type="button" id="login-again-btn" class="btn btn-secondary">Login again</button>
         </div>
       </div>
     </section>
 
-    <!-- 8. FAQs Band Section -->
-    <section id="faqs" class="section section-band">
-      <div class="container faqs-wrap">
-        <div class="section-head section-head-center">
-          <h2 class="section-title">Frequently Asked Questions</h2>
-          <p class="section-subtitle">Everything you need to know before entering the arena.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="glass-card faq-item">
-            <summary class="faq-question">
-              <span>What is CodeBattle 2027?</span>
-              <span class="faq-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <p class="faq-answer">
-              CodeBattle 2027 is a 3-hour live student coding contest featuring 5 algorithmic
-              problems where participants compete individually on accuracy and speed.
-            </p>
-          </details>
-
-          <details class="glass-card faq-item">
-            <summary class="faq-question">
-              <span>Who can participate?</span>
-              <span class="faq-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <p class="faq-answer">
-              All college students across departments and skill levels—from first-year beginners
-              to experienced competitive programmers—are welcome to enter solo.
-            </p>
-          </details>
-
-          <details class="glass-card faq-item">
-            <summary class="faq-question">
-              <span>Is there a registration fee?</span>
-              <span class="faq-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <p class="faq-answer">No. Entry is completely free.</p>
-          </details>
-
-          <details class="glass-card faq-item">
-            <summary class="faq-question">
-              <span>How do I register?</span>
-              <span class="faq-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <p class="faq-answer">
-              Fill out the registration form above with your full name, chosen programming
-              language, and coding experience, then click "Enter the Battle" to receive your entry ID.
-            </p>
-          </details>
-
-          <details class="glass-card faq-item">
-            <summary class="faq-question">
-              <span>Which programming languages can I use?</span>
-              <span class="faq-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <p class="faq-answer">
-              You can compete using Python, Java, C++, C, JavaScript, Go, or another approved
-              language listed in the entry form. One language is allowed per entry.
-            </p>
-          </details>
-
-          <details class="glass-card faq-item">
-            <summary class="faq-question">
-              <span>Will participants get certificates?</span>
-              <span class="faq-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <p class="faq-answer">
-              Yes. Top winners receive cash prizes and trophies or medals, and eligible
-              contestants receive Merit and Participation Certificates.
-            </p>
-          </details>
-
-          <details class="glass-card faq-item">
-            <summary class="faq-question">
-              <span>Who do I contact for help?</span>
-              <span class="faq-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <p class="faq-answer">
-              Email [your-email@college.edu] or call [your phone number].
-            </p>
-          </details>
-        </div>
+    <!-- FAQs Section -->
+    <section id="faqs" class="section">
+      <div class="container form-container">
+        <h2>&gt; FAQs</h2>
+        <details class="card faq-item">
+          <summary>What is CodeBattle?</summary>
+          <p class="muted-text">CodeBattle 2027 is a live student coding contest focused on logic and speed.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Who can join?</summary>
+          <p class="muted-text">Any college student interested in coding can enter solo.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Is there a fee?</summary>
+          <p class="muted-text">No, it is free.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Which languages are allowed?</summary>
+          <p class="muted-text">Python, Java, C++, C, JavaScript, Go, or Other (one per entry).</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <!-- 9. Footer -->
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand-col">
-        <a href="#home" class="brand js-scroll-link">
-          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
-          <span class="brand-text">CODEBATTLE 2027</span>
-        </a>
-        <p class="footer-tagline">Think. Code. Compete.</p>
-        <p class="footer-desc">
-          A free student coding duel built to test logic, speed, and problem-solving in a fair
-          campus arena.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-heading">Quick Links</h3>
-        <ul class="footer-links">
-          <li><a href="#home" class="footer-link js-scroll-link">Home</a></li>
-          <li><a href="#about" class="footer-link js-scroll-link">About</a></li>
-          <li><a href="#prizes" class="footer-link js-scroll-link">Prizes</a></li>
-          <li><a href="#rules" class="footer-link js-scroll-link">Rules</a></li>
-          <li><a href="#register" class="footer-link js-scroll-link">Register</a></li>
-          <li><a href="#faqs" class="footer-link js-scroll-link">FAQs</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-heading">Contact</h3>
-        <ul class="footer-links">
-          <li><span class="footer-contact">[your-email@college.edu]</span></li>
-          <li><span class="footer-contact">[your phone number]</span></li>
-          <li class="footer-socials">
-            <a href="#register" class="footer-social js-scroll-link">Instagram</a>
-            <a href="#register" class="footer-social js-scroll-link">LinkedIn</a>
-            <a href="#register" class="footer-social js-scroll-link">WhatsApp</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container">
-        <p>© 2027 CodeBattle. Designed for students. Driven by code.</p>
-      </div>
+    <div class="container">
+      <p>© 2027 CodeBattle. Built for the love of code. | contact@college.edu</p>
     </div>
   </footer>
 </body>
