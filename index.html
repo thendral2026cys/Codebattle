@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeBattle 2027 — Cyber Coding Arena</title>
+  <title>CodeBattle 2027</title>
 
-  <!-- Google Fonts: Orbitron for headings/buttons, JetBrains Mono for body -->
+  <!-- Google fonts for headings and code text -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,15 +13,15 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=5" />
-  <script src="script.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6" />
+  <script src="script.js?v=6" defer></script>
 </head>
 <body>
-  <!-- Navbar -->
-  <header class="site-header">
-    <div class="container nav-row">
-      <a href="#home" class="brand"><span class="logo-badge">&lt;/&gt;</span> CODEBATTLE 2027</a>
-      <nav aria-label="Primary navigation">
+  <!-- top navigation bar -->
+  <header class="navbar">
+    <div class="container nav-box">
+      <a href="#home" class="logo">&lt;/&gt; CODEBATTLE 2027</a>
+      <nav>
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
@@ -35,255 +35,253 @@
           <li><a href="#faqs">FAQs</a></li>
         </ul>
       </nav>
-      <button type="button" id="nav-login-btn" class="btn btn-primary">Login</button>
+      <button type="button" id="nav-login-btn" class="btn">Login</button>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- hero section -->
     <section id="home" class="hero">
-      <div class="container two-col">
-        <div>
-          <p class="status-tag">&gt; status: entries open</p>
-          <h1>Ready to Enter the <span class="gradient-word">Arena?</span></h1>
-          <p class="muted-text">
-            A free live coding battle for students. Pick your language, solve challenges, and climb the board.
+      <div class="container hero-box">
+        <div class="hero-left">
+          <p class="tag">&gt; status: entries open</p>
+          <h1>Ready to Enter the Arena?</h1>
+          <p class="muted">
+            CodeBattle is a coding contest for students. Pick your language, solve the problems and see how you rank.
           </p>
-          <div class="btn-row">
-            <button type="button" id="hero-login-btn" class="btn btn-primary">Login →</button>
-            <a href="#about" class="btn btn-secondary">Explore Event</a>
+          <div class="btn-group">
+            <button type="button" id="hero-login-btn" class="btn">Login</button>
+            <a href="#about" class="btn btn-outline">Explore Event</a>
           </div>
         </div>
 
-        <!-- Terminal Card -->
-        <div class="terminal-card" aria-label="CodeBattle preview terminal">
-          <div class="terminal-bar">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-            <span class="terminal-title">arena_2027.py</span>
+        <!-- terminal preview box -->
+        <div class="terminal">
+          <div class="terminal-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="file-name">arena_2027.py</span>
           </div>
-          <pre class="terminal-code"><code><span class="c-pink">class</span> <span class="c-yellow">CodeBattle2027</span>:
-    motto = <span class="c-cyan">"Think. Code. Compete."</span>
-    prize_pool = <span class="c-orange">50000</span>
-    entry_fee = <span class="c-orange">0</span></code></pre>
-          <p class="terminal-status">&gt; status: ready <span class="cursor" aria-hidden="true"></span></p>
+          <pre class="terminal-code"><code>class CodeBattle2027:
+    motto = "Think. Code. Compete."
+    prize_pool = 50000
+    entry_fee = 0</code></pre>
+          <p class="terminal-bottom">&gt; status: ready <span class="cursor"></span></p>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section band">
+    <!-- about section -->
+    <section id="about" class="section alt-bg">
       <div class="container">
-        <h2>&gt; About</h2>
-        <div class="card-grid">
-          <article class="card">
+        <h2>About</h2>
+        <div class="grid">
+          <div class="card">
             <h3>Challenge Yourself</h3>
-            <p class="muted-text">Solve timed coding puzzles and sharpen your logic.</p>
-          </article>
-          <article class="card">
+            <p class="muted">Solve timed coding problems and test your logic.</p>
+          </div>
+          <div class="card">
             <h3>Showcase Your Skills</h3>
-            <p class="muted-text">Write clean code in the language you know best.</p>
-          </article>
-          <article class="card">
+            <p class="muted">Code in the language you are most comfortable with.</p>
+          </div>
+          <div class="card">
             <h3>Compete &amp; Learn</h3>
-            <p class="muted-text">Test your speed against fellow students in a fair round.</p>
-          </article>
-          <article class="card">
+            <p class="muted">See how you rank among other students in your college.</p>
+          </div>
+          <div class="card">
             <h3>Get Recognized</h3>
-            <p class="muted-text">Win cash rewards and merit certificates for top ranks.</p>
-          </article>
+            <p class="muted">Top coders receive cash prizes and certificates.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- How It Works Section -->
+    <!-- how it works section -->
     <section id="how" class="section">
       <div class="container">
-        <h2>&gt; How It Works</h2>
-        <div class="card-grid">
-          <article class="card">
-            <p class="step-num">01</p>
+        <h2>How It Works</h2>
+        <div class="grid">
+          <div class="card">
+            <p class="big-num">01</p>
             <h3>Login</h3>
-            <p class="muted-text">Enter your name, language and experience.</p>
-          </article>
-          <article class="card">
-            <p class="step-num">02</p>
+            <p class="muted">Enter your name, language and experience.</p>
+          </div>
+          <div class="card">
+            <p class="big-num">02</p>
             <h3>Code</h3>
-            <p class="muted-text">Solve 5 challenges in 3 hours.</p>
-          </article>
-          <article class="card">
-            <p class="step-num">03</p>
+            <p class="muted">Solve 5 challenges in 3 hours.</p>
+          </div>
+          <div class="card">
+            <p class="big-num">03</p>
             <h3>Win</h3>
-            <p class="muted-text">Top scorers get prizes and certificates.</p>
-          </article>
+            <p class="muted">Top scorers get prizes and certificates.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Event Stats Section -->
-    <section id="stats" class="section band">
+    <!-- event stats section -->
+    <section id="stats" class="section alt-bg">
       <div class="container">
-        <h2>&gt; The Battle at a Glance</h2>
-        <div class="card-grid">
-          <article class="card stat-card">
-            <p class="stat-num">3 hrs</p>
-            <p class="muted-text">Contest Duration</p>
-          </article>
-          <article class="card stat-card">
-            <p class="stat-num">5</p>
-            <p class="muted-text">Challenges</p>
-          </article>
-          <article class="card stat-card">
-            <p class="stat-num">100</p>
-            <p class="muted-text">Seats</p>
-          </article>
-          <article class="card stat-card">
-            <p class="stat-num">Free</p>
-            <p class="muted-text">Entry</p>
-          </article>
+        <h2>The Battle at a Glance</h2>
+        <div class="grid">
+          <div class="card center">
+            <p class="big-num">3 hrs</p>
+            <p class="muted">Contest Duration</p>
+          </div>
+          <div class="card center">
+            <p class="big-num">5</p>
+            <p class="muted">Challenges</p>
+          </div>
+          <div class="card center">
+            <p class="big-num">100</p>
+            <p class="muted">Seats</p>
+          </div>
+          <div class="card center">
+            <p class="big-num">Free</p>
+            <p class="muted">Entry</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Schedule Section -->
+    <!-- schedule timeline section -->
     <section id="schedule" class="section">
-      <div class="container form-container">
-        <h2>&gt; Event Schedule</h2>
+      <div class="container narrow">
+        <h2>Event Schedule</h2>
         <ul class="timeline">
-          <li class="timeline-item">
-            <span class="time-label">09:30 AM</span>
+          <li>
+            <span class="time">09:30 AM</span>
             <p>Check-in and setup</p>
           </li>
-          <li class="timeline-item">
-            <span class="time-label">10:00 AM</span>
+          <li>
+            <span class="time">10:00 AM</span>
             <p>Contest begins</p>
           </li>
-          <li class="timeline-item">
-            <span class="time-label">12:00 PM</span>
+          <li>
+            <span class="time">12:00 PM</span>
             <p>Mid-contest break</p>
           </li>
-          <li class="timeline-item">
-            <span class="time-label">01:00 PM</span>
+          <li>
+            <span class="time">01:00 PM</span>
             <p>Contest ends</p>
           </li>
-          <li class="timeline-item">
-            <span class="time-label">01:30 PM</span>
+          <li>
+            <span class="time">01:30 PM</span>
             <p>Results and prize distribution</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Prizes Section -->
-    <section id="prizes" class="section band">
+    <!-- prizes section -->
+    <section id="prizes" class="section alt-bg">
       <div class="container">
-        <h2>&gt; Prizes</h2>
-        <p class="pool-line">Total Prize Pool: ₹50,000</p>
-        <div class="card-grid">
-          <article class="card">
+        <h2>Prizes <span class="trophy">🏆</span></h2>
+        <p class="pool">Total Prize Pool: ₹50,000</p>
+        <div class="grid">
+          <div class="card">
             <h3>First</h3>
-            <p class="prize-value">₹25,000</p>
-          </article>
-          <article class="card">
+            <p class="prize-amount">₹25,000</p>
+          </div>
+          <div class="card">
             <h3>Second</h3>
-            <p class="prize-value">₹15,000</p>
-          </article>
-          <article class="card">
+            <p class="prize-amount">₹15,000</p>
+          </div>
+          <div class="card">
             <h3>Third</h3>
-            <p class="prize-value">₹10,000</p>
-          </article>
+            <p class="prize-amount">₹10,000</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Rules Section -->
+    <!-- rules section -->
     <section id="rules" class="section">
       <div class="container">
-        <h2>&gt; Rules of the Arena</h2>
-        <div class="card-grid">
-          <article class="card">
-            <p class="step-num">01</p>
+        <h2>Rules of the Arena</h2>
+        <div class="grid">
+          <div class="card">
+            <p class="big-num">01</p>
             <p>Solo entries only</p>
-          </article>
-          <article class="card">
-            <p class="step-num">02</p>
+          </div>
+          <div class="card">
+            <p class="big-num">02</p>
             <p>One language per entry</p>
-          </article>
-          <article class="card">
-            <p class="step-num">03</p>
+          </div>
+          <div class="card">
+            <p class="big-num">03</p>
             <p>No AI tools during the round</p>
-          </article>
-          <article class="card">
-            <p class="step-num">04</p>
+          </div>
+          <div class="card">
+            <p class="big-num">04</p>
             <p>Ranked by problems solved, then time taken</p>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Feedback Section -->
-    <section id="feedback" class="section band">
+    <!-- feedback section -->
+    <section id="feedback" class="section alt-bg">
       <div class="container">
-        <h2>&gt; What Participants Say</h2>
-        <p class="muted-text section-sub">Feedback from our earlier coding events.</p>
+        <h2>What Participants Say</h2>
+        <p class="muted subtext">Feedback from our earlier coding events.</p>
 
-        <div id="feedback-grid" class="card-grid">
-          <article class="card">
-            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <div id="feedback-grid" class="grid">
+          <div class="card">
+            <p class="stars">★★★★★</p>
             <p class="quote">"Simple entry process and well-organised event. I learned a lot from the challenges."</p>
             <p class="student-name">Arun K.</p>
-            <p class="muted-text student-role">B.Tech CSE student</p>
-          </article>
-          <article class="card">
-            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="muted small">B.Tech CSE student</p>
+          </div>
+          <div class="card">
+            <p class="stars">★★★★★</p>
             <p class="quote">"CodeBattle pushed me to think faster. The time pressure was exciting!"</p>
             <p class="student-name">Priya S.</p>
-            <p class="muted-text student-role">B.Tech CSE student</p>
-          </article>
-          <article class="card">
-            <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="muted small">B.Tech CSE student</p>
+          </div>
+          <div class="card">
+            <p class="stars">★★★★★</p>
             <p class="quote">"Great platform to meet other coders and test my skills in a real contest."</p>
             <p class="student-name">Karthik R.</p>
-            <p class="muted-text student-role">B.Tech CSE student</p>
-          </article>
+            <p class="muted small">B.Tech CSE student</p>
+          </div>
         </div>
 
-        <p class="closing-note">Every participant has a story worth sharing.</p>
+        <p class="muted note">Every participant has a story worth sharing.</p>
 
-        <!-- Optional Share Feedback Box -->
-        <form id="feedback-form" class="card feedback-form">
+        <!-- simple form to add feedback -->
+        <form id="feedback-form" class="card feedback-box">
           <h3>Share your feedback</h3>
-          <div class="feedback-row">
-            <div class="field">
-              <label for="fb-name">Name</label>
-              <input type="text" id="fb-name" placeholder="Your name" required />
-            </div>
-            <div class="field">
-              <label for="fb-rating">Rating</label>
-              <select id="fb-rating" required>
-                <option value="5">5 - ★★★★★</option>
-                <option value="4">4 - ★★★★</option>
-                <option value="3">3 - ★★★</option>
-                <option value="2">2 - ★★</option>
-                <option value="1">1 - ★</option>
-              </select>
-            </div>
+          <div class="field">
+            <label for="fb-name">Name</label>
+            <input type="text" id="fb-name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="fb-rating">Rating</label>
+            <select id="fb-rating" required>
+              <option value="5">5</option>
+              <option value="4">4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
           </div>
           <div class="field">
             <label for="fb-comment">Comment</label>
-            <textarea id="fb-comment" rows="2" placeholder="Share your experience..." required></textarea>
+            <textarea id="fb-comment" rows="2" placeholder="Write your feedback" required></textarea>
           </div>
-          <button type="submit" class="btn btn-secondary">Share Feedback</button>
+          <button type="submit" class="btn btn-outline">Share Feedback</button>
         </form>
       </div>
     </section>
 
-    <!-- Login Form Section -->
+    <!-- login form section -->
     <section id="login" class="section">
-      <div class="container form-container">
-        <h2>&gt; Login to the Arena</h2>
-        <p class="muted-text">Enter your details to join the battle. It's free.</p>
+      <div class="container narrow">
+        <h2>Login to the Arena</h2>
+        <p class="muted subtext">Enter your details to join the battle. It is free.</p>
 
         <form id="login-form" class="card" novalidate>
           <div class="field">
@@ -313,63 +311,59 @@
             <p id="experience-error" class="error-text" aria-live="polite"></p>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Login</button>
+          <button type="submit" class="btn btn-full">Login</button>
         </form>
 
-        <!-- Confirmation Message Card -->
+        <!-- shown after valid login -->
         <div id="success-card" class="card" hidden>
           <p id="success-message"></p>
-          <button type="button" id="login-again-btn" class="btn btn-secondary">Login again</button>
+          <button type="button" id="login-again-btn" class="btn btn-outline">Login again</button>
         </div>
       </div>
     </section>
 
-    <!-- FAQs Section -->
-    <section id="faqs" class="section band">
-      <div class="container form-container">
-        <h2>&gt; FAQs</h2>
-        <div class="faq-list">
-          <details class="card faq-item">
-            <summary>What is CodeBattle?</summary>
-            <p class="muted-text">CodeBattle 2027 is a live student coding contest focused on logic and speed.</p>
-          </details>
-          <details class="card faq-item">
-            <summary>Who can join?</summary>
-            <p class="muted-text">Any college student interested in coding can enter solo.</p>
-          </details>
-          <details class="card faq-item">
-            <summary>Is there a fee?</summary>
-            <p class="muted-text">No, it is free.</p>
-          </details>
-          <details class="card faq-item">
-            <summary>Which languages are allowed?</summary>
-            <p class="muted-text">Python, Java, C++, C, JavaScript, Go, or Other (one per entry).</p>
-          </details>
-          <details class="card faq-item">
-            <summary>What should I bring?</summary>
-            <p class="muted-text">Your college ID card and a charged laptop if needed.</p>
-          </details>
-          <details class="card faq-item">
-            <summary>Will I get a certificate?</summary>
-            <p class="muted-text">Yes, all participants get a participation certificate and winners get prize certificates.</p>
-          </details>
-          <details class="card faq-item">
-            <summary>Who do I contact for help?</summary>
-            <p class="muted-text">Email [your-email@college.edu] or call [your phone number].</p>
-          </details>
-        </div>
+    <!-- faqs section -->
+    <section id="faqs" class="section alt-bg">
+      <div class="container narrow">
+        <h2>FAQs</h2>
+        <details class="card faq">
+          <summary>What is CodeBattle?</summary>
+          <p class="muted">CodeBattle 2027 is a live coding contest for students.</p>
+        </details>
+        <details class="card faq">
+          <summary>Who can join?</summary>
+          <p class="muted">Any college student interested in coding can join solo.</p>
+        </details>
+        <details class="card faq">
+          <summary>Is there a fee?</summary>
+          <p class="muted">No, it is free.</p>
+        </details>
+        <details class="card faq">
+          <summary>Which languages are allowed?</summary>
+          <p class="muted">Python, Java, C++, C, JavaScript, Go, or Other.</p>
+        </details>
+        <details class="card faq">
+          <summary>What should I bring?</summary>
+          <p class="muted">Your college ID card and a charged laptop if needed.</p>
+        </details>
+        <details class="card faq">
+          <summary>Will I get a certificate?</summary>
+          <p class="muted">Yes, all participants get a participation certificate and winners get prize certificates.</p>
+        </details>
+        <details class="card faq">
+          <summary>Who do I contact for help?</summary>
+          <p class="muted">Email [your-email@college.edu] or call [your phone number].</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container footer-box">
       <div>
-        <a href="#home" class="brand"><span class="logo-badge">&lt;/&gt;</span> CODEBATTLE 2027</a>
-        <p class="muted-text footer-desc">
-          A free student coding duel built to test logic, speed, and problem-solving in a fair arena.
-        </p>
+        <a href="#home" class="logo">&lt;/&gt; CODEBATTLE 2027</a>
+        <p class="muted">A student coding contest to test your skills and learn together.</p>
       </div>
 
       <div>
@@ -390,11 +384,11 @@
 
       <div>
         <h3>Contact</h3>
-        <p class="muted-text">[your-email@college.edu]</p>
-        <p class="muted-text">[your phone number]</p>
-        <p class="muted-text">Venue: College Lab Block</p>
-        <p class="social-links">
-          <a href="#login">Instagram</a> · <a href="#login">LinkedIn</a> · <a href="#login">WhatsApp</a>
+        <p class="muted">[your-email@college.edu]</p>
+        <p class="muted">[your phone number]</p>
+        <p class="muted">Venue: College Lab Block</p>
+        <p class="social">
+          <a href="#login">Instagram</a> | <a href="#login">LinkedIn</a> | <a href="#login">WhatsApp</a>
         </p>
       </div>
     </div>
