@@ -1,19 +1,25 @@
 /**
- * CodeBattle — Contest Entry Portal Script
- * Handles smooth scrolling, live form validation, submission state,
- * confirmation view, and localStorage persistence for entered warriors.
+ * CodeBattle 2027 — Interactive Entry & Navigation Script
+ * Handles hamburger menu toggling, smooth scrolling, live form validation,
+ * submission timing, confirmation card display, and localStorage persistence.
  */
 
-const STORAGE_KEY = "codebattle_2026_warriors";
+const STORAGE_KEY = "codebattle_2027_warriors";
 const MAX_SEATS = 100;
 
 /**
  * Event: DOMContentLoaded
- * Initialises DOM references, loads saved warriors from localStorage,
- * and attaches all event listeners once the HTML document is parsed.
+ * Waits until the HTML document is parsed, then caches DOM elements,
+ * restores saved entries from localStorage, and binds all event handlers.
  */
 document.addEventListener("DOMContentLoaded", () => {
-  // Form & control elements
+  // Navigation & mobile hamburger elements
+  const hamburgerBtn = document.getElementById("hamburger-btn");
+  const navMenu = document.getElementById("nav-menu");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const scrollLinks = document.querySelectorAll(".js-scroll-link");
+
+  // Form & input elements
   const entryForm = document.getElementById("entry-form");
   const fullNameInput = document.getElementById("full-name");
   const languageSelect = document.getElementById("language");
@@ -21,8 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const levelSelector = document.getElementById("level-selector");
   const levelButtons = document.querySelectorAll(".level-pill");
   const submitBtn = document.getElementById("submit-btn");
+  const formStatus = document.getElementById("form-status");
 
-  // Error message elements (aria-live regions)
+  // Field error message elements (aria-live)
   const nameError = document.getElementById("name-error");
   const languageError = document.getElementById("language-error");
   const yearsError = document.getElementById("years-error");
@@ -37,69 +44,61 @@ document.addEventListener("DOMContentLoaded", () => {
   const confirmYears = document.getElementById("confirm-years");
   const resetFormBtn = document.getElementById("reset-form-btn");
 
-  // Warriors entered list & counter elements
+  // Seat tracker & warriors entered list elements
+  const seatsCounter = document.getElementById("seats-counter");
+  const seatsProgress = document.getElementById("seats-progress");
   const warriorsList = document.getElementById("warriors-list");
   const warriorsEmpty = document.getElementById("warriors-empty");
-  const seatsCounter = document.getElementById("seats-counter");
 
-  // Navigation & hero smooth-scroll links
-  const scrollLinks = document.querySelectorAll(".js-scroll-link");
-
-  // Track currently selected experience level and submitting state
+  // Component state
   let selectedLevel = "";
   let isSubmitting = false;
 
-  // Load saved warriors on startup and render list + counter
-  let warriors = loadWarriors();
-  renderWarriorsList(warriors);
+  // Load saved warriors from localStorage on startup
+  const warriors = loadWarriors();
+  renderSeatsAndWarriors(warriors);
 
   /* ------------------------------------------------------------------------
-     Helper: Visual State Updaters (Error & Valid Indicators)
+     Validation Visual Helpers
      ------------------------------------------------------------------------ */
 
-  function setFieldState(controlEl, wrapperEl, errorEl, errorMessage) {
-    if (errorMessage) {
-      wrapperEl.classList.add("is-error");
-      wrapperEl.classList.remove("is-valid");
-      controlEl.setAttribute("aria-invalid", "true");
-      errorEl.textContent = errorMessage;
+  function applyControlState(control, errorEl, message) {
+    if (message) {
+      control.classList.add("is-error");
+      control.classList.remove("is-valid");
+      control.setAttribute("aria-invalid", "true");
+      errorEl.textContent = message;
       return false;
     }
 
-    wrapperEl.classList.remove("is-error");
-    wrapperEl.classList.add("is-valid");
-    controlEl.setAttribute("aria-invalid", "false");
+    control.classList.remove("is-error");
+    control.classList.add("is-valid");
+    control.setAttribute("aria-invalid", "false");
     errorEl.textContent = "";
     return true;
   }
 
-  function setLevelState(errorMessage) {
-    const levelWrapper = levelSelector.closest(".level-wrapper");
-
-    if (errorMessage) {
+  function applyLevelState(message) {
+    if (message) {
       levelSelector.classList.add("is-error");
       levelSelector.classList.remove("is-valid");
-      levelWrapper.classList.remove("is-valid");
-      levelError.textContent = errorMessage;
+      levelError.textContent = message;
       return false;
     }
 
     levelSelector.classList.remove("is-error");
     levelSelector.classList.add("is-valid");
-    levelWrapper.classList.add("is-valid");
     levelError.textContent = "";
     return true;
   }
 
-  function clearAllFieldStates() {
+  function clearFormStates() {
     [fullNameInput, languageSelect, yearsInput].forEach((field) => {
-      field.closest(".input-wrapper").classList.remove("is-error", "is-valid");
+      field.classList.remove("is-error", "is-valid");
       field.setAttribute("aria-invalid", "false");
     });
 
     levelSelector.classList.remove("is-error", "is-valid");
-    levelSelector.closest(".level-wrapper").classList.remove("is-valid");
-
     levelButtons.forEach((btn) => btn.setAttribute("aria-pressed", "false"));
     selectedLevel = "";
 
@@ -107,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     languageError.textContent = "";
     yearsError.textContent = "";
     levelError.textContent = "";
+    formStatus.textContent = "";
   }
 
   /* ------------------------------------------------------------------------
@@ -115,120 +115,142 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function validateName() {
     const value = fullNameInput.value.trim();
-    const wrapper = fullNameInput.closest(".input-wrapper");
     let message = "";
 
     if (!value) {
       message = "Enter your name.";
     } else if (!/^[A-Za-z ]+$/.test(value)) {
       message = "Use letters and spaces only.";
-    } else if (value.length < 3) {
-      message = "Name must be at least 3 characters.";
-    } else if (value.length > 40) {
-      message = "Name must be 40 characters or fewer.";
+    } else if (value.length < 3 || value.length > 40) {
+      message = "Name must be between 3 and 40 characters.";
     }
 
-    return setFieldState(fullNameInput, wrapper, nameError, message);
+    return applyControlState(fullNameInput, nameError, message);
   }
 
   function validateLanguage() {
-    const value = languageSelect.value;
-    const wrapper = languageSelect.closest(".input-wrapper");
-    const message = value ? "" : "Choose a language to fight with.";
-
-    return setFieldState(languageSelect, wrapper, languageError, message);
+    const message = languageSelect.value ? "" : "Choose a language to compete with.";
+    return applyControlState(languageSelect, languageError, message);
   }
 
   function validateYears() {
     const rawValue = yearsInput.value.trim();
-    const wrapper = yearsInput.closest(".input-wrapper");
     let message = "";
 
     if (yearsInput.validity.badInput) {
-      message = "Use a whole number between 0 and 40.";
+      message = "Use a whole number from 0 to 40.";
     } else if (rawValue === "") {
-      message = "Enter your years of experience.";
+      message = "Enter your years of coding experience.";
     } else if (!/^\d+$/.test(rawValue)) {
-      message = "Use a whole number between 0 and 40.";
+      message = "Use a whole number from 0 to 40.";
     } else {
       const years = Number(rawValue);
       if (years < 0 || years > 40) {
-        message = "Use a whole number between 0 and 40.";
+        message = "Use a whole number from 0 to 40.";
       }
     }
 
-    return setFieldState(yearsInput, wrapper, yearsError, message);
+    return applyControlState(yearsInput, yearsError, message);
   }
 
   function validateLevel() {
-    const message = selectedLevel ? "" : "Pick your level.";
-    return setLevelState(message);
+    const message = selectedLevel ? "" : "Pick your experience level.";
+    return applyLevelState(message);
   }
 
   /* ------------------------------------------------------------------------
-     Event: click on navbar links and hero buttons for smooth scrolling
+     Event: click on hamburger button to toggle the mobile dropdown menu
+     ------------------------------------------------------------------------ */
+  hamburgerBtn.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("is-open");
+    hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  /* ------------------------------------------------------------------------
+     Event: click on navbar links and hero/footer buttons for smooth scrolling
      ------------------------------------------------------------------------ */
   scrollLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
-      const targetId = link.getAttribute("href");
-      if (!targetId || !targetId.startsWith("#")) return;
+      const href = link.getAttribute("href");
+      if (!href || !href.startsWith("#")) return;
 
-      const targetSection = document.querySelector(targetId);
+      const targetSection = document.querySelector(href);
       if (!targetSection) return;
 
       event.preventDefault();
       targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      // Update active nav link highlight when clicking a navbar link
+      if (link.classList.contains("nav-link")) {
+        navLinks.forEach((item) => item.classList.remove("is-active"));
+        link.classList.add("is-active");
+      }
+
+      // Close mobile menu after choosing a destination
+      if (navMenu.classList.contains("is-open")) {
+        navMenu.classList.remove("is-open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+      }
     });
   });
 
   /* ------------------------------------------------------------------------
      Events: input and blur on text/number fields for live validation
      ------------------------------------------------------------------------ */
-  fullNameInput.addEventListener("input", validateName);
+  fullNameInput.addEventListener("input", () => {
+    validateName();
+    formStatus.textContent = "";
+  });
   fullNameInput.addEventListener("blur", validateName);
 
-  yearsInput.addEventListener("input", validateYears);
+  yearsInput.addEventListener("input", () => {
+    validateYears();
+    formStatus.textContent = "";
+  });
   yearsInput.addEventListener("blur", validateYears);
 
   /* ------------------------------------------------------------------------
-     Event: change on the language dropdown
+     Event: change on the programming language dropdown
      ------------------------------------------------------------------------ */
-  languageSelect.addEventListener("change", validateLanguage);
+  languageSelect.addEventListener("change", () => {
+    validateLanguage();
+    formStatus.textContent = "";
+  });
 
   /* ------------------------------------------------------------------------
-     Event: click on segmented experience level buttons
+     Event: click on experience level pill buttons
      ------------------------------------------------------------------------ */
   levelButtons.forEach((button) => {
     button.addEventListener("click", () => {
       selectedLevel = button.dataset.level || "";
 
-      levelButtons.forEach((btn) => {
-        const isCurrent = btn === button;
-        btn.setAttribute("aria-pressed", String(isCurrent));
+      levelButtons.forEach((pill) => {
+        pill.setAttribute("aria-pressed", String(pill === button));
       });
 
       validateLevel();
+      formStatus.textContent = "";
     });
   });
 
   /* ------------------------------------------------------------------------
-     Event: submit on the entry form
-     Calls preventDefault(), validates every field, focuses the first invalid
-     field if any fail, or transitions to the confirmation card on success.
+     Event: submit on the registration form
+     Prevents page reload, validates all fields, focuses first invalid field,
+     or saves to localStorage after an 800 ms "Entering..." transition.
      ------------------------------------------------------------------------ */
   entryForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
     if (isSubmitting) return;
 
-    // Run all validators together so every invalid field displays feedback
     const isNameValid = validateName();
     const isLanguageValid = validateLanguage();
     const isYearsValid = validateYears();
     const isLevelValid = validateLevel();
 
-    // Stop if any validation failed and focus the first invalid control
     if (!isNameValid || !isLanguageValid || !isYearsValid || !isLevelValid) {
+      formStatus.textContent = "Please fix the highlighted fields above.";
+
       if (!isNameValid) {
         fullNameInput.focus();
       } else if (!isLanguageValid) {
@@ -241,19 +263,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Prevent exceeding the 100-seat arena limit
     if (warriors.length >= MAX_SEATS) {
-      levelError.textContent = "All 100 seats have been claimed.";
+      formStatus.textContent = "All 100 seats have already been claimed.";
       return;
     }
 
-    // Show brief submitting state on button
     isSubmitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Entering...";
+    formStatus.textContent = "Reserving your free arena seat...";
 
     const newEntry = {
-      id: generateEntryId(warriors.length + 1),
+      id: `CB-2027-${String(warriors.length + 1).padStart(4, "0")}`,
       name: fullNameInput.value.trim(),
       language: languageSelect.value,
       years: Number(yearsInput.value.trim()),
@@ -263,13 +284,14 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setTimeout(() => {
       warriors.push(newEntry);
       saveWarriors(warriors);
-      renderWarriorsList(warriors);
+      renderSeatsAndWarriors(warriors);
       showConfirmation(newEntry);
 
       isSubmitting = false;
       submitBtn.disabled = false;
-      submitBtn.textContent = "Enter the battle";
-    }, 450);
+      submitBtn.textContent = "Enter the Battle";
+      formStatus.textContent = "";
+    }, 800);
   });
 
   /* ------------------------------------------------------------------------
@@ -277,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
      ------------------------------------------------------------------------ */
   resetFormBtn.addEventListener("click", () => {
     entryForm.reset();
-    clearAllFieldStates();
+    clearFormStates();
     confirmationCard.hidden = true;
     entryForm.hidden = false;
     fullNameInput.focus();
@@ -286,11 +308,6 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------------------------------------------------------
      Confirmation & localStorage Helpers
      ------------------------------------------------------------------------ */
-
-  function generateEntryId(seatNumber) {
-    const paddedNumber = String(seatNumber).padStart(4, "0");
-    return `CB-2026-${paddedNumber}`;
-  }
 
   function showConfirmation(entry) {
     confirmHeading.textContent = `You're in, ${entry.name}!`;
@@ -306,9 +323,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function loadWarriors() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return [];
-      const parsed = JSON.parse(saved);
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
@@ -319,15 +336,20 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     } catch {
-      // Ignore storage quota errors gracefully
+      formStatus.textContent = "Could not save locally, but your entry was confirmed.";
     }
   }
 
-  function renderWarriorsList(list) {
-    seatsCounter.textContent = `${list.length} / ${MAX_SEATS} seats taken`;
+  function renderSeatsAndWarriors(list) {
+    const taken = list.length;
+    const percent = Math.min((taken / MAX_SEATS) * 100, 100);
+
+    seatsCounter.textContent = `${taken} / ${MAX_SEATS} seats taken`;
+    seatsProgress.style.width = `${percent}%`;
+
     warriorsList.innerHTML = "";
 
-    if (list.length === 0) {
+    if (taken === 0) {
       warriorsEmpty.hidden = false;
       return;
     }
@@ -335,8 +357,8 @@ document.addEventListener("DOMContentLoaded", () => {
     warriorsEmpty.hidden = true;
 
     list.forEach((warrior) => {
-      const item = document.createElement("li");
-      item.className = "warrior-tag";
+      const li = document.createElement("li");
+      li.className = "warrior-tag";
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "warrior-name";
@@ -346,8 +368,8 @@ document.addEventListener("DOMContentLoaded", () => {
       langSpan.className = "warrior-lang";
       langSpan.textContent = warrior.language;
 
-      item.append(nameSpan, langSpan);
-      warriorsList.appendChild(item);
+      li.append(nameSpan, langSpan);
+      warriorsList.appendChild(li);
     });
   }
 });
